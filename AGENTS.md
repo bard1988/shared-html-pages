@@ -12,9 +12,29 @@ Hosting and database live. Backups: an encrypted snapshot of pages and policies
 - Make the automated backup run without an owner credential (a read-only service account).
 - Nothing in this repo may contain private ids, credentials or personal data: it is public.
 
+## Design system
+One look for the shell and every page, in three places that must stay in step:
+- `app/bridge.js` holds the base CSS every page gets inside its sandboxed frame (tokens,
+  type scale, element defaults, and the expander pattern) and the bridge script.
+- `public/style.css` is the shell: paper background, one accent, hairline cards, and the
+  same expander pattern for the owner dashboard.
+- `public/components/list.html` is the shared list page type.
+
+Rules of the look: paper `#f7f7f5`, ink `#14181c`, one accent `#1f5a4c`, hairlines instead
+of heavy shadows, 44px+ controls. A `<details><summary>` is a control, not a line of text:
+tinted row, hairline, round chevron button that fills with the accent when open. Pages keep
+their own CSS; the base only sets defaults that page CSS overrides.
+
+The viewer draws no chrome: the page fills the screen, the frame height follows the page
+content, and the shell only speaks when the connection is not online.
+
 ## Test and deploy
-Deploy: `firebase deploy --only hosting` from the project root. Test: load the site, open
-one page, check the console for errors.
+Build the bundle after changing `app/*.js`:
+`npx esbuild app/app.js --bundle --minify --format=esm --outfile=public/app.js`
+(app/config.js holds the project config and is gitignored; public/app.js is a build artifact.)
+
+Deploy: `firebase deploy --project <id> --only database,hosting` from the project root.
+Test: load the site, open one page, check the console for errors.
 
 ## Access needed (by name, no values)
 An owner Google account with access to the Firebase project. Deployment credentials are
