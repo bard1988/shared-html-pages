@@ -4,17 +4,18 @@
 const CSP = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'";
 const BASE = `
 :root{
-  --paper:#f7f7f5;--surface:#ffffff;--ink:#14181c;--muted:#5b6470;--line:#e4e6e4;
-  --accent:#1f5a4c;--accent-soft:#eaf2ef;--ok:#14603a;--ok-soft:#e7f4ec;
+  --paper:#f6f6f3;--surface:#ffffff;--ink:#12161a;--muted:#5f6771;--line:#e6e8e4;
+  --accent:#1f5a4c;--accent-ink:#17453a;--accent-soft:#eaf3ef;--ok:#14603a;--ok-soft:#e7f4ec;
   --warn:#8a5a00;--warn-soft:#fbf1dc;--danger:#a1231b;--danger-soft:#fbebe9;
-  --radius:16px;--radius-sm:10px;
+  --radius:18px;--radius-sm:12px;
+  --shadow-sm:0 1px 2px rgba(16,20,24,.05),0 1px 1px rgba(16,20,24,.03);
 }
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;padding:0;background:var(--paper);color:var(--ink);
+body{margin:0;padding:0;background:linear-gradient(180deg,#fcfcfa 0,#f6f6f3 260px,#f4f5f2 100%);color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"SF Hebrew","Segoe UI",Rubik,"Noto Sans Hebrew",Arial,sans-serif;
   font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
 h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0 0 .35em;font-weight:700}
-h1{font-size:clamp(26px,6.6vw,32px)}
+h1{font-size:clamp(26px,6.6vw,30px);letter-spacing:-.028em;text-wrap:balance}
 h2{font-size:20px;letter-spacing:-.01em}
 h3{font-size:17px}
 p{margin:0 0 .85em}

@@ -20,8 +20,10 @@ One look for the shell and every page, in three places that must stay in step:
   same expander pattern for the owner dashboard.
 - `public/components/list.html` is the shared list page type.
 
-Rules of the look: paper `#f7f7f5`, ink `#14181c`, one accent `#1f5a4c`, hairlines instead
-of heavy shadows, 44px+ controls. A `<details><summary>` is a control, not a line of text:
+Rules of the look: paper `#f6f6f3` on a very quiet vertical gradient, ink `#12161a`, one
+accent `#1f5a4c` (with `--accent-ink` for hover), hairline cards with a 1px shadow, 18px
+card radius, 44px+ controls, one accent icon tile per section, tabular numerals for times
+and dates, and one short rise-in on load (never a loop). A `<details><summary>` is a control, not a line of text:
 tinted row, hairline, round chevron button that fills with the accent when open. Pages keep
 their own CSS; the base only sets defaults that page CSS overrides.
 
